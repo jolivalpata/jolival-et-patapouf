@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Boutique — Livres pour enfants, fables et coloriages | Jolival & Patapouf</title>
+  <meta name="description" content="Boutique Jolival & Patapouf : livres pour enfants, fables de La Fontaine illustrées, coloriages et objets autour de l'univers de Patapouf.">
+  <meta name="keywords" content="boutique livre enfant, livre jeunesse, fable, coloriage enfant, livre illustré, cadeau enfant, Patapouf, Jolival">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://jolival-et-patapouf.com/boutique.html">
+
+  <!-- Open Graph / réseaux sociaux -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JOLIVAL & Patapouf">
+  <meta property="og:title" content="Boutique — Livres pour enfants, fables et coloriages | Jolival & Patapouf">
+  <meta property="og:description" content="Livres pour enfants, fables illustrées et coloriages autour de l'univers de Patapouf.">
+  <meta property="og:url" content="https://jolival-et-patapouf.com/boutique.html">
+  <meta property="og:image" content="https://jolival-et-patapouf.com/images/fables-de-la-fontaine-patapouf.jpg">
+  <meta property="og:locale" content="fr_FR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boutique — Livres pour enfants, fables et coloriages | Jolival & Patapouf">
+  <meta name="twitter:image" content="https://jolival-et-patapouf.com/images/fables-de-la-fontaine-patapouf.jpg">
+
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Données structurées : liste des produits de la boutique -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Boutique Jolival & Patapouf",
+    "itemListElement": [
+      {
+        "@type": "Book",
+        "position": 1,
+        "name": "Les Fables de La Fontaine racontées par Patapouf",
+        "genre": ["Livre pour enfants", "Fable"],
+        "author": { "@type": "Person", "name": "Valérie Jolivet", "alternateName": "Jolival" },
+        "image": "https://jolival-et-patapouf.com/images/fables-de-la-fontaine-patapouf.jpg",
+        "description": "Trois grandes fables de La Fontaine racontées par Patapouf : Le Corbeau et le Renard, La Cigale et la Fourmi, Le Lièvre et la Tortue.",
+        "offers": {
+          "@type": "Offer",
+          "price": "10.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Book",
+        "position": 2,
+        "name": "Le petit monde de Patapouf — Coloriages mignons",
+        "genre": ["Livre pour enfants", "Coloriage"],
+        "author": { "@type": "Person", "name": "Valérie Jolivet", "alternateName": "Jolival" },
+        "image": "https://jolival-et-patapouf.com/images/le-petit-monde-de-patapouf.jpg",
+        "description": "Un cahier de coloriages mignons pour retrouver Patapouf et ses amis."
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg:#fff8ef;
+      --paper:#fffdf9;
+      --ink:#302b35;
+      --muted:#766f78;
+      --orange:#f39a47;
+      --orange-dark:#d97622;
+      --coral:#f47f78;
+      --mint:#81cbb8;
+      --sky:#78b9d7;
+      --yellow:#f5ce63;
+      --lav:#b79bd8;
+      --line:#eadfd2;
+      --shadow:0 22px 60px rgba(85,54,33,.12);
+      --shadow-soft:0 12px 34px rgba(85,54,33,.08);
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Nunito",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%,rgba(245,206,99,.22),transparent 25rem),
+        radial-gradient(circle at 100% 18%,rgba(129,203,184,.18),transparent 27rem),
+        var(--bg);
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    button{font:inherit}
+    .container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+      min-height:44px;padding:12px 18px;border-radius:999px;border:1px solid transparent;
+      font-weight:900;cursor:pointer;transition:.2s ease;
+    }
+    .btn-primary{background:var(--orange);color:#fff;box-shadow:0 10px 24px rgba(243,154,71,.25)}
+    .btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px)}
+    .btn-secondary{background:#fff;border-color:var(--line)}
+    .btn-secondary:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+    .btn-small{padding:10px 15px;font-size:.92rem}
+
+    /* Header */
+    .site-header{
+      position:sticky;top:0;z-index:40;
+      background:rgba(255,248,239,.9);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(234,223,210,.8);
+    }
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-mark{
+      width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--orange),var(--coral));color:#fff;
+      box-shadow:0 9px 22px rgba(244,127,120,.22);font-size:1.25rem;
+    }
+    .brand-copy strong{display:block;font-family:"Trebuchet MS",sans-serif;font-size:1.1rem}
+    .brand-copy span{display:block;font-size:.74rem;color:var(--muted)}
+    .nav-links{display:flex;align-items:center;gap:22px;font-weight:800}
+    .nav-links a{position:relative}
+    .nav-links a:not(.shop-pill)::after{
+      content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;
+      background:var(--orange);transition:.2s ease
+    }
+    .nav-links a:hover::after{right:0}
+    .shop-pill{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+    .menu-toggle{
+      display:none;min-width:72px;height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);
+      background:#fff;font-size:1.25rem;cursor:pointer;
+    }
+
+    /* Hero */
+    .shop-hero{padding:54px 0 26px}
+    .hero-panel{
+      position:relative;overflow:hidden;border:1px solid var(--line);border-radius:38px;
+      background:
+        linear-gradient(120deg,rgba(255,255,255,.96),rgba(255,248,239,.88)),
+        var(--paper);
+      box-shadow:var(--shadow);
+      padding:54px;
+      display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;
+    }
+    .hero-panel::before{
+      content:"";position:absolute;width:330px;height:330px;border-radius:50%;
+      background:rgba(245,206,99,.25);right:-95px;top:-140px;
+    }
+    .hero-panel::after{
+      content:"";position:absolute;width:230px;height:230px;border-radius:50%;
+      background:rgba(129,203,184,.18);left:44%;bottom:-145px;
+    }
+    .hero-copy,.hero-art{position:relative;z-index:2}
+    .kicker{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;font-weight:900;color:var(--orange-dark);
+      margin-bottom:12px;
+    }
+    .kicker::before{content:"";width:28px;height:2px;background:var(--orange)}
+    h1,h2,h3{font-family:"Trebuchet MS",sans-serif}
+    .hero-copy h1{
+      font-size:clamp(2.7rem,6vw,5.15rem);line-height:.93;letter-spacing:-.045em;
+      margin:0 0 18px;max-width:760px;
+    }
+    .hero-copy h1 span{color:var(--orange)}
+    .hero-copy p{font-size:1.08rem;color:var(--muted);max-width:680px;margin:0 0 24px}
+    .hero-art{
+      min-height:300px;display:flex;align-items:center;justify-content:center;
+    }
+    .hero-stack{position:relative;width:min(340px,90%);height:270px}
+    .hero-card{
+      position:absolute;border-radius:28px;border:1px solid var(--line);box-shadow:var(--shadow-soft);
+      display:flex;align-items:center;justify-content:center;font-weight:900;text-align:center;
+      background:#fff;padding:24px;
+    }
+    .hero-card.book{inset:0 65px 10px 0;background:linear-gradient(145deg,#fff5d9,#ffe0c5);transform:rotate(-5deg);font-size:2rem}
+    .hero-card.mug{width:155px;height:155px;right:0;bottom:0;background:linear-gradient(145deg,#eaf8f4,#dff0ff);transform:rotate(8deg);font-size:3rem}
+
+
+    /* Shop sections */
+    .shop-content{padding:38px 0 90px}
+    .shop-section{margin-top:64px;scroll-margin-top:105px}
+    .shop-section:first-child{margin-top:20px}
+    .section-head{
+      display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px;
+    }
+    .section-title-wrap{display:block}
+    .section-head h2{margin:0;font-size:clamp(1.7rem,3vw,2.35rem);letter-spacing:-.02em}
+    .section-head p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+    .section-note{
+      padding:8px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);
+      font-size:.76rem;font-weight:900;color:#71666d;white-space:nowrap;
+    }
+
+    .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+    .products.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .product-card{
+      position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);
+      border-radius:30px;box-shadow:0 10px 30px rgba(85,54,33,.06);
+      transition:.22s ease;min-width:0;
+    }
+    .product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .product-visual{
+      min-height:330px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+      padding:30px;
+    }
+    .product-card:nth-child(1) .product-visual{background:linear-gradient(145deg,#fff8de,#ffe2cb)}
+    .product-card:nth-child(2) .product-visual{background:linear-gradient(145deg,#eef8f4,#e7f1ff)}
+    .product-card.mug-card .product-visual{background:linear-gradient(145deg,#f4edfb,#ffeaf0)}
+    .product-visual::after{
+      content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+      background:rgba(255,255,255,.45);right:-60px;top:-65px;
+    }
+    .product-visual img{
+      width:88%;height:280px;object-fit:contain;position:relative;z-index:2;
+      filter:drop-shadow(0 22px 22px rgba(64,43,30,.16));
+    }
+    .placeholder-art{
+      width:82%;min-height:245px;border-radius:24px;border:1px solid rgba(255,255,255,.9);
+      background:rgba(255,255,255,.58);backdrop-filter:blur(5px);
+      display:grid;place-items:center;text-align:center;padding:24px;
+      font-weight:900;font-size:1.35rem;line-height:1.25;position:relative;z-index:2;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+    }
+    .product-badge{
+      position:absolute;left:18px;top:18px;z-index:3;
+      padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.92);
+      border:1px solid rgba(255,255,255,.9);font-size:.72rem;font-weight:900;
+      box-shadow:0 8px 20px rgba(70,50,35,.08)
+    }
+    .product-body{padding:24px}
+    .product-type{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--orange-dark);font-weight:900}
+    .product-body h3{font-size:1.35rem;line-height:1.18;margin:7px 0 10px}
+    .product-body p{margin:0;color:var(--muted);font-size:.92rem;min-height:48px}
+    .product-divider{height:1px;background:var(--line);margin:20px 0 16px}
+    .product-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+    .sumup-product[disabled]{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+
+    /* Empty stationery */
+    .stationery-panel{
+      position:relative;overflow:hidden;min-height:240px;border:1px dashed #d7c9ba;border-radius:30px;
+      background:
+        linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,248,239,.82)),
+        repeating-linear-gradient(0deg,transparent 0 27px,rgba(120,185,215,.1) 28px 29px);
+      display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;padding:36px;
+    }
+    .stationery-panel::after{
+      content:"";font-size:6rem;opacity:.16;transform:rotate(-12deg);padding-right:20px;
+    }
+    .stationery-panel h3{font-size:1.55rem;margin:0 0 7px}
+    .stationery-panel p{color:var(--muted);margin:0;max-width:620px}
+
+    .shop-actions{margin-top:64px;text-align:center}
+
+    footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:.86rem}
+    .footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+
+    @media (max-width:900px){
+      .hero-panel{grid-template-columns:1fr;padding:38px}
+      .hero-art{min-height:260px}
+      .products,.products.two{grid-template-columns:1fr 1fr}
+      .nav-links{
+        display:none;position:absolute;top:84px;left:20px;right:20px;background:#fff;border:1px solid var(--line);
+        border-radius:22px;padding:16px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;
+      }
+      .nav-links.open{display:flex}
+      .menu-toggle{display:block}
+    }
+    @media (max-width:620px){
+      .container{width:min(var(--max),calc(100% - 28px))}
+      .nav{height:70px}
+      .brand-mark{width:42px;height:42px}
+      .hero-panel{padding:26px;border-radius:28px}
+      .hero-copy h1{font-size:3.05rem}
+      .hero-art{min-height:220px}
+      .hero-stack{height:210px}
+      .hero-card.book{font-size:1.45rem}
+      .hero-card.mug{width:125px;height:125px}
+      .section-head{align-items:flex-start;flex-direction:column}
+      .products,.products.two{grid-template-columns:1fr}
+      .product-visual{min-height:285px}
+      .stationery-panel{grid-template-columns:1fr;padding:28px}
+      .stationery-panel::after{display:none}
+      .footer-row{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Retour à l'accueil">
+        <span class="brand-mark"></span>
+        <span class="brand-copy"><strong>Jolival & Patapouf</strong><span>Histoires • univers • boutique</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#univers">Patapouf</a>
+        <a href="index.html#videos">Vidéos</a>
+        <a href="boutique.html" class="shop-pill">Boutique</a>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="shop-hero">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <div class="kicker">Boutique officielle</div>
+            <h1>Bienvenue dans <span>le petit monde</span> de Patapouf.</h1>
+            <p>Des livres pour découvrir ses histoires, des objets à garder près de soi et bientôt une collection de papeterie pensée dans le même univers.</p>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-stack">
+              <div class="hero-card book">Patapouf<br>à lire</div>
+              <div class="hero-card mug">Patapouf</div>
+              
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="shop-content">
+      <div class="container">
+
+        <section class="shop-section" id="livres">
+          <div class="section-head">
+            <div class="section-title-wrap">
+<div>
+                <h2>Les livres</h2>
+                <p>Les histoires de Patapouf à découvrir et à partager en famille.</p>
+              </div>
+            </div>
+            <span class="section-note">2 ouvrages</span>
+          </div>
+
+          <div class="products two">
+            <article class="product-card">
+              <div class="product-visual">
+                <span class="product-badge">Livre</span>
+                <img src="images/fables-de-la-fontaine-patapouf.jpg"
+                     alt="Les Fables de La Fontaine racontées par Patapouf">
+              </div>
+              <div class="product-body">
+                <span class="product-type">Collection Patapouf</span>
+                <h3>Les Fables de La Fontaine racontées par Patapouf</h3>
+                <p>Les célèbres fables revisitées à travers l’univers tendre et malicieux de Patapouf.</p>
+                <div class="product-divider"></div>
+                <div class="product-foot">
+<button class="btn btn-secondary btn-small sumup-product" data-product="fables" disabled>Acheter</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-visual">
+                <span class="product-badge">Coloriages</span>
+                <img src="images/le-petit-monde-de-patapouf.jpg" alt="Le petit monde de Patapouf — coloriages mignons">
+              </div>
+              <div class="product-body">
+                <span class="product-type">Collection Patapouf</span>
+                <h3>Le petit monde de Patapouf</h3>
+                <p>Un cahier de coloriages mignons pour retrouver Patapouf et ses amis, à colorier en famille.</p>
+                <div class="product-divider"></div>
+                <div class="product-foot">
+<button class="btn btn-secondary btn-small sumup-product" data-product="petit-monde" disabled>Acheter</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="shop-section" id="univers">
+          <div class="section-head">
+            <div class="section-title-wrap">
+<div>
+                <h2>Autour du monde de Patapouf</h2>
+                <p>Des objets inspirés de son univers, pour prolonger les histoires au quotidien.</p>
+              </div>
+            </div>
+            <span class="section-note">1 article</span>
+          </div>
+
+          <div class="products">
+            <article class="product-card mug-card">
+              <div class="product-visual">
+                <span class="product-badge">Objet</span>
+                <div class="placeholder-art"><br>Mug Patapouf</div>
+              </div>
+              <div class="product-body">
+                <span class="product-type">Univers Patapouf</span>
+                <h3>Mug Patapouf</h3>
+                <p>Le mug de l’univers de Patapouf, à retrouver bientôt via la boutique SumUp.</p>
+                <div class="product-divider"></div>
+                <div class="product-foot">
+<button class="btn btn-secondary btn-small sumup-product" data-product="mug" disabled>Acheter</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="shop-section" id="papeterie">
+          <div class="section-head">
+            <div class="section-title-wrap">
+<div>
+                <h2>Papeterie</h2>
+                <p>Une nouvelle catégorie qui accueillera prochainement les premières créations.</p>
+              </div>
+            </div>
+            <span class="section-note">Bientôt</span>
+          </div>
+
+          <div class="stationery-panel">
+            <div>
+              <h3>La collection est en préparation.</h3>
+              <p>Aucun article de papeterie n’est encore disponible. La rubrique est déjà prête pour accueillir les futures fiches produits sans devoir refaire la page.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="shop-actions">
+          <a href="index.html" class="btn btn-secondary">Retour à l’accueil</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© Jolival & Patapouf</span>
+      <span>Boutique • Livres • Univers Patapouf</span>
+    </div>
+  </footer>
+
+  <script>
+    const SUMUP_PRODUCTS = {
+      "fables": "",
+      "petit-monde": "",
+      "mug": ""
+    };
+
+    document.querySelectorAll('.sumup-product').forEach(btn => {
+      const productKey = btn.dataset.product;
+      const url = SUMUP_PRODUCTS[productKey]?.trim();
+
+      if (url) {
+        btn.disabled = false;
+        btn.classList.remove('btn-secondary');
+        btn.classList.add('btn-primary');
+      }
+
+      btn.addEventListener('click', () => {
+        const productUrl = SUMUP_PRODUCTS[productKey]?.trim();
+        if (!productUrl) return;
+        window.open(productUrl, '_blank', 'noopener');
+      });
+    });
+
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Fermer' : 'Menu';
+    });
+  </script>
+</body>
+</html>

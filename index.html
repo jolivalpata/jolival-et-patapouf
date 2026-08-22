@@ -4,12 +4,77 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#fff8ef" />
-  <meta name="description" content="JOLIVAL & Patapouf — histoires jeunesse tendres, livres illustrés, vidéos et boutique." />
-  <title>JOLIVAL & Patapouf — Histoires jeunesse</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <title>JOLIVAL & Patapouf — Livres pour enfants et fables illustrées</title>
+  <meta name="description" content="Livres pour enfants illustrés par JOLIVAL : les Fables de La Fontaine racontées par Patapouf, coloriages et histoires jeunesse tendres à partager en famille." />
+  <meta name="keywords" content="livre pour enfants, livre jeunesse, fable, fables de la fontaine, livre illustré enfant, coloriage enfant, histoire pour enfant, Patapouf, Jolival" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Valérie Jolivet (Jolival)" />
+  <link rel="canonical" href="https://jolival-et-patapouf.com/" />
+
+  <!-- Open Graph / réseaux sociaux -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JOLIVAL & Patapouf" />
+  <meta property="og:title" content="JOLIVAL & Patapouf — Livres pour enfants et fables illustrées" />
+  <meta property="og:description" content="Les Fables de La Fontaine racontées par Patapouf, coloriages et histoires jeunesse tendres à lire et partager en famille." />
+  <meta property="og:url" content="https://jolival-et-patapouf.com/" />
+  <meta property="og:image" content="https://jolival-et-patapouf.com/images/fables-de-la-fontaine-patapouf.jpg" />
+  <meta property="og:locale" content="fr_FR" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JOLIVAL & Patapouf — Livres pour enfants et fables illustrées" />
+  <meta name="twitter:description" content="Livres illustrés, fables et coloriages pour enfants, imaginés par JOLIVAL avec Patapouf." />
+  <meta name="twitter:image" content="https://jolival-et-patapouf.com/images/fables-de-la-fontaine-patapouf.jpg" />
+
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Données structurées : site + auteure -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "JOLIVAL & Patapouf",
+    "url": "https://jolival-et-patapouf.com/",
+    "description": "Livres pour enfants illustrés par JOLIVAL : fables, histoires jeunesse et coloriages autour de Patapouf.",
+    "publisher": {
+      "@type": "Person",
+      "name": "Valérie Jolivet",
+      "alternateName": "Jolival"
+    },
+    "inLanguage": "fr-FR"
+  }
+  </script>
+
+  <!-- Données structurées : livre mis en avant -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "Les Fables de La Fontaine racontées par Patapouf",
+    "author": {
+      "@type": "Person",
+      "name": "Valérie Jolivet",
+      "alternateName": "Jolival"
+    },
+    "genre": ["Livre pour enfants", "Fable", "Livre jeunesse illustré"],
+    "inLanguage": "fr",
+    "image": "https://jolival-et-patapouf.com/images/fables-de-la-fontaine-patapouf.jpg",
+    "description": "Patapouf raconte aux enfants trois grandes fables de La Fontaine : Le Corbeau et le Renard, La Cigale et la Fourmi, Le Lièvre et la Tortue.",
+    "offers": {
+      "@type": "Offer",
+      "price": "10.00",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock",
+      "url": "https://jolival-et-patapouf.com/boutique.html#livres"
+    }
+  }
+  </script>
+
   <style>
     :root{
       --bg:#fff8ef;
@@ -225,8 +290,9 @@
         <a href="#livre">Le livre</a>
         <a href="#videos">Vidéos</a>
         <a href="#actualites">Actualités</a>
+        <a href="blog.html">Blog</a>
         <a href="#contact">Contact</a>
-        <a href="#boutique" class="btn btn-primary btn-small">Boutique</a>
+        <a href="boutique.html" class="btn btn-primary btn-small">Boutique</a>
       </nav>
     </div>
   </header>
@@ -262,7 +328,7 @@
       <div class="container">
         <div class="book-wrap">
           <div class="book-cover">
-            <img src="https://www.jolival-et-patapouf.fr/medias/images/1.png?fx=c_400_400" alt="Les Fables de La Fontaine racontées par Patapouf" onerror="this.style.display='none';this.parentElement.innerHTML += '<div class=&quot;placeholder-art&quot;>Les Fables de La Fontaine<br>racontées par Patapouf</div>'">
+            <img src="images/fables-de-la-fontaine-patapouf.jpg" alt="Les Fables de La Fontaine racontées par Patapouf">
           </div>
           <div class="book-copy">
             <div class="section-kicker">À la une</div>
@@ -272,7 +338,7 @@
             <p>Des illustrations douces, une lecture accessible et un petit compagnon à quatre pattes pour rendre ces fables vivantes et faciles à partager en famille.</p>
             <div class="price">10,00 €</div>
             <div class="hero-actions">
-              <button class="btn btn-primary sumup-link">Commander sur la boutique →</button>
+              <a class="btn btn-primary" href="boutique.html#livres">Commander sur la boutique →</a>
               <a class="btn btn-secondary" href="#videos">Voir les vidéos</a>
             </div>
           </div>
@@ -317,51 +383,7 @@
       </div>
     </section>
 
-    <section class="section" id="boutique">
-      <div class="container">
-        <div class="shop-head">
-          <div>
-            <div class="section-kicker">Boutique</div>
-            <h2 class="section-title">Le petit monde de Patapouf</h2>
-            <p class="lead">Les produits sont présentés ici, puis la commande est envoyée vers la boutique SumUp.</p>
-          </div>
-          <button class="btn btn-primary sumup-link">Voir toute la boutique →</button>
-        </div>
-
-        <div class="products">
-          <article class="product-card">
-            <div class="product-image">
-              <img src="https://www.jolival-et-patapouf.fr/medias/images/1.png?fx=c_400_400" alt="Livre Les Fables de La Fontaine racontées par Patapouf" onerror="this.style.display='none';this.parentElement.innerHTML += '<div class=&quot;placeholder-art&quot;>Livre Patapouf</div>'">
-            </div>
-            <div class="product-body">
-              <h3>Les Fables de La Fontaine</h3>
-              <p>Le premier livre illustré de Patapouf, à lire et partager en famille.</p>
-              <div class="product-foot"><span class="product-price">10,00 €</span><button class="btn btn-secondary btn-small sumup-link">Acheter</button></div>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-image"><div class="placeholder-art">☕<br>Mug Patapouf & ses amis</div></div>
-            <div class="product-body">
-              <h3>Mug 1 an de Patapouf</h3>
-              <p>Un mug tendre et coloré avec Patapouf et ses compagnons.</p>
-              <div class="product-foot"><span class="product-price">12,00 €</span><button class="btn btn-secondary btn-small sumup-link">Acheter</button></div>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-image"><div class="placeholder-art">✏️<br>Papeterie Patapouf</div></div>
-            <div class="product-body">
-              <h3>Papeterie</h3>
-              <p>Une section prête pour les prochains produits et nouveautés.</p>
-              <div class="product-foot"><span class="coming">Bientôt</span><button class="btn btn-secondary btn-small sumup-link">Boutique</button></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
+    <section class="section" id="univers">
       <div class="container story-grid">
         <div class="portrait-placeholder" aria-label="Emplacement prévu pour une photo de Valérie"></div>
         <div class="story-card">
@@ -379,10 +401,11 @@
         <div class="section-kicker">Le journal de Patapouf</div>
         <h2 class="section-title">Dernières nouvelles</h2>
         <div class="articles">
-          <article class="article"><time>13 mai 2026</time><h3>Patapouf a soufflé sa 1ère bougie</h3><p>Un anniversaire entouré de ses meilleurs amis, avec de la complicité, de la gourmandise… et quelques bêtises.</p><a href="https://www.jolival-et-patapouf.fr/blog/" target="_blank" rel="noopener">Lire l'article →</a></article>
-          <article class="article"><time>21 avril 2026</time><h3>Et maintenant ?</h3><p>Après l'euphorie du lancement du premier livre, une nouvelle phase commence pour le projet JOLIVAL & Patapouf.</p><a href="https://www.jolival-et-patapouf.fr/blog/" target="_blank" rel="noopener">Lire l'article →</a></article>
-          <article class="article"><time>8 avril 2026</time><h3>Un mois dans ma vie d'auteure</h3><p>Écrire, publier, corriger, apprendre et avancer : les coulisses d'un premier mois en auto-édition.</p><a href="https://www.jolival-et-patapouf.fr/blog/" target="_blank" rel="noopener">Lire l'article →</a></article>
+          <article class="article"><time>13 mai 2026</time><h3>Patapouf a soufflé sa 1ère bougie</h3><p>Un anniversaire entouré de ses meilleurs amis, avec de la complicité, de la gourmandise… et quelques bêtises.</p><a href="blog.html">Lire l'article →</a></article>
+          <article class="article"><time>21 avril 2026</time><h3>Et maintenant ?</h3><p>Après l'euphorie du lancement du premier livre, une nouvelle phase commence pour le projet JOLIVAL & Patapouf.</p><a href="blog.html">Lire l'article →</a></article>
+          <article class="article"><time>8 avril 2026</time><h3>Un mois dans ma vie d'auteure</h3><p>Écrire, publier, corriger, apprendre et avancer : les coulisses d'un premier mois en auto-édition.</p><a href="blog.html">Lire l'article →</a></article>
         </div>
+        <div style="margin-top:26px"><a href="blog.html" class="btn btn-secondary">Voir tous les articles →</a></div>
       </div>
     </section>
 
@@ -414,7 +437,6 @@
     /* ==========================================================
        À REMPLACER QUAND TU ME DONNERAS LES INFOS DÉFINITIVES
        ========================================================== */
-    const SUMUP_SHOP_URL = "";      // Exemple : https://pay.sumup.com/... ou lien de boutique SumUp
     const CONTACT_EMAIL = "";       // Exemple : contact@jolival-et-patapouf.fr
     const YOUTUBE_CHANNEL_URL = ""; // Exemple : https://www.youtube.com/@nomdelachaine
 
@@ -431,17 +453,6 @@
       menuToggle.setAttribute('aria-expanded', 'false');
       menuToggle.textContent = '☰';
     }));
-
-    /* Boutique SumUp */
-    document.querySelectorAll('.sumup-link').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (!SUMUP_SHOP_URL) {
-          alert('Le lien SumUp n\'est pas encore configuré. Donne-moi le lien et je l\'intègre directement.');
-          return;
-        }
-        window.open(SUMUP_SHOP_URL, '_blank', 'noopener');
-      });
-    });
 
     /* Vidéos YouTube */
     document.querySelectorAll('.video-frame').forEach(frame => {

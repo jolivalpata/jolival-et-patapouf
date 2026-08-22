@@ -119,8 +119,9 @@
     .brand-mark{
       width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
       background:linear-gradient(135deg,var(--orange),var(--coral));color:#fff;
-      box-shadow:0 9px 22px rgba(244,127,120,.22);font-size:1.25rem;
+      box-shadow:0 9px 22px rgba(244,127,120,.22);font-size:1.25rem;overflow:hidden;
     }
+    .brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
     .brand-copy strong{display:block;font-family:"Trebuchet MS",sans-serif;font-size:1.1rem}
     .brand-copy span{display:block;font-size:.74rem;color:var(--muted)}
     .nav-links{display:flex;align-items:center;gap:22px;font-weight:800}
@@ -295,17 +296,14 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html" aria-label="Retour à l'accueil">
-        <span class="brand-mark"></span>
+        <span class="brand-mark"><img src="favicon.png" alt="Patapouf"></span>
         <span class="brand-copy"><strong>Jolival & Patapouf</strong><span>Histoires • univers • boutique</span></span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="index.html#univers">Patapouf</a>
-        <a href="index.html#videos">Vidéos</a>
-        <a href="boutique.html" class="shop-pill">Boutique</a>
         <a href="blog.html">Blog</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="boutique.html" class="btn btn-primary btn-small">Boutique</a>
       </nav>
 
       <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>

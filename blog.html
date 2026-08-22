@@ -94,7 +94,8 @@
     .site-header{position:sticky;top:0;z-index:50;background:rgba(255,248,239,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(234,223,210,.72)}
     .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:flex;align-items:center;gap:12px;min-width:max-content}
-    .brand-mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--orange),var(--coral));display:grid;place-items:center;color:#fff;font-family:"Baloo 2";font-size:1.35rem;font-weight:800;box-shadow:0 8px 20px rgba(244,127,120,.25)}
+    .brand-mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--orange),var(--coral));display:grid;place-items:center;color:#fff;font-family:"Baloo 2";font-size:1.35rem;font-weight:800;box-shadow:0 8px 20px rgba(244,127,120,.25);overflow:hidden}
+    .brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
     .brand-copy strong{display:block;font-family:"Baloo 2";font-size:1.24rem;line-height:1}
     .brand-copy span{display:block;color:var(--muted);font-size:.74rem;line-height:1.15;margin-top:3px}
     .nav-links{display:flex;align-items:center;gap:22px;font-weight:700}
@@ -287,7 +288,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html" aria-label="Retour à l'accueil">
-        <div class="brand-mark">JP</div>
+        <div class="brand-mark"><img src="favicon.png" alt="Patapouf"></div>
         <div class="brand-copy">
           <strong>JOLIVAL & Patapouf</strong>
           <span>Le blog de l'univers Patapouf</span>
@@ -298,11 +299,8 @@
 
       <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a href="index.html#univers">Patapouf</a>
-        <a href="index.html#videos">Vidéos</a>
-        <a href="boutique.html">Boutique</a>
-        <a href="blog.html" class="btn btn-primary btn-small">Blog</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="blog.html">Blog</a>
+        <a href="boutique.html" class="btn btn-primary btn-small">Boutique</a>
       </nav>
     </div>
   </header>
@@ -338,30 +336,30 @@
         </article>
 
         <div class="blog-grid">
-          <article class="blog-card blog-item" data-category="livres">
-            <div class="blog-card-media">Image de l’article</div>
+          <article class="blog-card blog-item" data-category="actualites">
+            <div class="blog-card-media">Photo de l'anniversaire</div>
             <div class="blog-card-body">
-              <div class="article-meta"><span class="article-tag">Livres</span><span>Date de publication</span></div>
-              <h3>Un nouvel article autour des livres</h3>
-              <p>Un court résumé apparaîtra ici pour présenter l’article.</p>
+              <div class="article-meta"><span class="article-tag">Actualités</span><span>13 mai 2026</span></div>
+              <h3>Patapouf a soufflé sa 1ère bougie</h3>
+              <p>Un anniversaire entouré de ses meilleurs amis, avec de la complicité, de la gourmandise… et quelques bêtises.</p>
               <a class="read-more" href="#">Lire l’article</a>
             </div>
           </article>
           <article class="blog-card blog-item" data-category="coulisses">
-            <div class="blog-card-media">Photo des coulisses</div>
+            <div class="blog-card-media">Photo du bureau</div>
             <div class="blog-card-body">
-              <div class="article-meta"><span class="article-tag">Coulisses</span><span>Date de publication</span></div>
-              <h3>Dans les coulisses de Patapouf</h3>
-              <p>Une carte pour parler de création, d’illustration ou de préparation d’un projet.</p>
+              <div class="article-meta"><span class="article-tag">Coulisses</span><span>21 avril 2026</span></div>
+              <h3>Et maintenant ?</h3>
+              <p>Après l'euphorie du lancement du premier livre, une nouvelle phase commence pour le projet JOLIVAL & Patapouf.</p>
               <a class="read-more" href="#">Lire l’article</a>
             </div>
           </article>
-          <article class="blog-card blog-item" data-category="evenements">
-            <div class="blog-card-media">Photo de l’événement</div>
+          <article class="blog-card blog-item" data-category="coulisses">
+            <div class="blog-card-media">Photo de l'auteure</div>
             <div class="blog-card-body">
-              <div class="article-meta"><span class="article-tag">Événements</span><span>Date de publication</span></div>
-              <h3>Rencontres, salons et événements</h3>
-              <p>Les prochaines rencontres pourront être annoncées ici avec leur date et leur résumé.</p>
+              <div class="article-meta"><span class="article-tag">Coulisses</span><span>8 avril 2026</span></div>
+              <h3>Un mois dans ma vie d'auteure</h3>
+              <p>Écrire, publier, corriger, apprendre et avancer : les coulisses d'un premier mois en auto-édition.</p>
               <a class="read-more" href="#">Lire l’article</a>
             </div>
           </article>

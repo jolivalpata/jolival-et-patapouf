@@ -126,7 +126,8 @@
     .site-header{position:sticky;top:0;z-index:50;background:rgba(255,248,239,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(234,223,210,.72)}
     .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:flex;align-items:center;gap:12px;min-width:max-content}
-    .brand-mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--orange),var(--coral));display:grid;place-items:center;color:#fff;font-family:"Baloo 2";font-size:1.35rem;font-weight:800;box-shadow:0 8px 20px rgba(244,127,120,.25)}
+    .brand-mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--orange),var(--coral));display:grid;place-items:center;color:#fff;font-family:"Baloo 2";font-size:1.35rem;font-weight:800;box-shadow:0 8px 20px rgba(244,127,120,.25);overflow:hidden}
+    .brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
     .brand-copy strong{display:block;font-family:"Baloo 2";font-size:1.24rem;line-height:1}
     .brand-copy span{display:block;color:var(--muted);font-size:.74rem;line-height:1.15;margin-top:3px}
     .nav-links{display:flex;align-items:center;gap:22px;font-weight:700}
@@ -276,7 +277,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
-        <div class="brand-mark">JP</div>
+        <div class="brand-mark"><img src="favicon.png" alt="Patapouf"></div>
         <div class="brand-copy">
           <strong>JOLIVAL & Patapouf</strong>
           <span>Des histoires pour grandir en douceur</span>
@@ -286,12 +287,8 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
 
       <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
-        <a href="#univers">Univers</a>
-        <a href="#livre">Le livre</a>
-        <a href="#videos">Vidéos</a>
-        <a href="#actualites">Actualités</a>
+        <a href="#accueil">Accueil</a>
         <a href="blog.html">Blog</a>
-        <a href="#contact">Contact</a>
         <a href="boutique.html" class="btn btn-primary btn-small">Boutique</a>
       </nav>
     </div>
@@ -301,12 +298,10 @@
     <section class="hero" id="accueil">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span> Univers jeunesse • livres • vidéos</div>
           <h1>Les aventures de <span>Patapouf</span></h1>
           <p>Un petit chien curieux et malicieux, des histoires tendres et colorées, et un univers imaginé par JOLIVAL pour accompagner les enfants dans leurs premières découvertes.</p>
           <div class="hero-actions">
             <a href="#livre" class="btn btn-primary">Découvrir le livre →</a>
-            <a href="#videos" class="btn btn-secondary">▶ Voir les vidéos</a>
           </div>
         </div>
 
@@ -339,7 +334,6 @@
             <div class="price">10,00 €</div>
             <div class="hero-actions">
               <a class="btn btn-primary" href="boutique.html#livres">Commander sur la boutique →</a>
-              <a class="btn btn-secondary" href="#videos">Voir les vidéos</a>
             </div>
           </div>
         </div>
@@ -383,19 +377,6 @@
           <p>Aujourd'hui, je crée des univers doux et joyeux pour les enfants, où l'on apprend en rêvant. Patapouf, mon petit chien malicieux, est devenu le compagnon de ces histoires pleines de tendresse et de fantaisie.</p>
           <a href="#contact" class="btn btn-secondary">Me contacter</a>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="actualites">
-      <div class="container">
-        <div class="section-kicker">Le journal de Patapouf</div>
-        <h2 class="section-title">Dernières nouvelles</h2>
-        <div class="articles">
-          <article class="article"><time>13 mai 2026</time><h3>Patapouf a soufflé sa 1ère bougie</h3><p>Un anniversaire entouré de ses meilleurs amis, avec de la complicité, de la gourmandise… et quelques bêtises.</p><a href="blog.html">Lire l'article →</a></article>
-          <article class="article"><time>21 avril 2026</time><h3>Et maintenant ?</h3><p>Après l'euphorie du lancement du premier livre, une nouvelle phase commence pour le projet JOLIVAL & Patapouf.</p><a href="blog.html">Lire l'article →</a></article>
-          <article class="article"><time>8 avril 2026</time><h3>Un mois dans ma vie d'auteure</h3><p>Écrire, publier, corriger, apprendre et avancer : les coulisses d'un premier mois en auto-édition.</p><a href="blog.html">Lire l'article →</a></article>
-        </div>
-        <div style="margin-top:26px"><a href="blog.html" class="btn btn-secondary">Voir tous les articles →</a></div>
       </div>
     </section>
 

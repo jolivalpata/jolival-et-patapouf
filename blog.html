@@ -288,7 +288,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html" aria-label="Retour à l'accueil">
-        <div class="brand-mark"><img src="favicon.png" alt="Patapouf"></div>
+        <div class="brand-mark"><img src="logo-header.jpg" alt="Patapouf"></div>
         <div class="brand-copy">
           <strong>JOLIVAL & Patapouf</strong>
           <span>Le blog de l'univers Patapouf</span>
@@ -316,13 +316,6 @@
       <section>
         <div class="blog-toolbar">
           <h2>Derniers articles</h2>
-          <div class="blog-filter">
-            <button class="filter-btn active" data-filter="all">Tous</button>
-            <button class="filter-btn" data-filter="actualites">Actualités</button>
-            <button class="filter-btn" data-filter="livres">Livres</button>
-            <button class="filter-btn" data-filter="coulisses">Coulisses</button>
-            <button class="filter-btn" data-filter="evenements">Événements</button>
-          </div>
         </div>
 
         <article class="featured-article blog-item" data-category="actualites">
@@ -364,7 +357,6 @@
             </div>
           </article>
         </div>
-        <div class="blog-empty" id="blogEmpty">Aucun article dans cette catégorie pour le moment.</div>
       </section>
     </div>
   </main>
@@ -393,16 +385,6 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    /* Filtre des articles du blog */
-    const buttons=document.querySelectorAll('.filter-btn');
-    const items=document.querySelectorAll('.blog-item');
-    const empty=document.getElementById('blogEmpty');
-    buttons.forEach(btn=>btn.addEventListener('click',()=>{
-      const f=btn.dataset.filter;let n=0;
-      buttons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-      items.forEach(item=>{const show=f==='all'||item.dataset.category===f;item.style.display=show?'':'none';if(show)n++;});
-      empty.style.display=n===0?'block':'none';
-    }));
   </script>
 </body>
 </html>

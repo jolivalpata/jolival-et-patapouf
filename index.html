@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff8ef" />
+  <meta name="description" content="JOLIVAL & Patapouf — histoires jeunesse tendres, livres illustrés, vidéos et boutique." />
+  <title>JOLIVAL & Patapouf — Histoires jeunesse</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff8ef;
+      --paper:#fffdf9;
+      --ink:#302b35;
+      --muted:#766f78;
+      --orange:#f39a47;
+      --orange-dark:#d97622;
+      --coral:#f47f78;
+      --mint:#81cbb8;
+      --sky:#78b9d7;
+      --yellow:#f5ce63;
+      --lav:#b79bd8;
+      --line:#eadfd2;
+      --shadow:0 18px 50px rgba(85,54,33,.12);
+      --radius:28px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Nunito",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%,rgba(245,206,99,.22),transparent 24rem),
+        radial-gradient(circle at 100% 15%,rgba(129,203,184,.18),transparent 26rem),
+        var(--bg);
+      line-height:1.65;
+      overflow-x:hidden;
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    .container{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+    .section{padding:88px 0}
+    .section-title{font-family:"Baloo 2",sans-serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;margin:0 0 16px}
+    .section-kicker{text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:800;color:var(--orange-dark);margin-bottom:10px}
+    .lead{font-size:1.08rem;color:var(--muted);max-width:720px;margin:0}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;border:none;border-radius:999px;padding:14px 22px;font-weight:800;cursor:pointer;transition:.22s ease;box-shadow:none}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--orange);color:#fff;box-shadow:0 10px 28px rgba(243,154,71,.28)}
+    .btn-primary:hover{background:var(--orange-dark)}
+    .btn-secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .btn-small{padding:10px 16px;font-size:.94rem}
+
+    /* Header */
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(255,248,239,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(234,223,210,.72)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:max-content}
+    .brand-mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--orange),var(--coral));display:grid;place-items:center;color:#fff;font-family:"Baloo 2";font-size:1.35rem;font-weight:800;box-shadow:0 8px 20px rgba(244,127,120,.25)}
+    .brand-copy strong{display:block;font-family:"Baloo 2";font-size:1.24rem;line-height:1}
+    .brand-copy span{display:block;color:var(--muted);font-size:.74rem;line-height:1.15;margin-top:3px}
+    .nav-links{display:flex;align-items:center;gap:22px;font-weight:700}
+    .nav-links a{position:relative}
+    .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;background:var(--orange);transition:.2s ease}
+    .nav-links a:hover::after{right:0}
+    .menu-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;width:46px;height:46px;cursor:pointer;font-size:1.3rem}
+
+    /* Hero */
+    .hero{padding:64px 0 42px}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:56px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-weight:800;font-size:.82rem;color:#6d624f;box-shadow:0 8px 24px rgba(85,54,33,.05)}
+    .eyebrow-dot{width:9px;height:9px;background:var(--mint);border-radius:50%}
+    .hero h1{font-family:"Baloo 2";font-size:clamp(3.1rem,7vw,6.2rem);line-height:.9;letter-spacing:-.04em;margin:20px 0}
+    .hero h1 span{display:block;color:var(--orange)}
+    .hero p{font-size:1.12rem;color:var(--muted);max-width:640px;margin:0 0 28px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hero-art{position:relative;min-height:540px}
+    .blob{position:absolute;inset:35px 0 0 20px;border-radius:48% 52% 42% 58% / 52% 40% 60% 48%;background:linear-gradient(145deg,#ffe5bb,#ffd6c8);transform:rotate(-4deg)}
+    .dog-card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+    .dog-frame{width:min(440px,88%);aspect-ratio:.82;border-radius:42px;background:#fff;box-shadow:var(--shadow);padding:22px;transform:rotate(2.5deg);position:relative}
+    .dog-frame img{width:100%;height:100%;object-fit:contain;border-radius:28px;background:linear-gradient(#fff,#fff8ef)}
+    .sticker{position:absolute;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-family:"Baloo 2";font-weight:700;box-shadow:0 12px 30px rgba(85,54,33,.1)}
+    .sticker.one{left:-10px;top:90px;transform:rotate(-8deg)}
+    .sticker.two{right:-10px;bottom:85px;transform:rotate(7deg)}
+    .paw{position:absolute;font-size:2.2rem;opacity:.55}
+    .paw.p1{left:3%;bottom:10%;transform:rotate(-20deg)}
+    .paw.p2{right:2%;top:8%;transform:rotate(25deg)}
+
+    /* feature strips */
+    .values{padding:28px 0 20px}
+    .value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .value{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;align-items:center;gap:14px}
+    .value-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;flex:0 0 auto}
+    .value:nth-child(1) .value-icon{background:#fff0db}.value:nth-child(2) .value-icon{background:#e9f8f3}.value:nth-child(3) .value-icon{background:#eef6ff}.value:nth-child(4) .value-icon{background:#f4edfb}
+    .value b{display:block;font-family:"Baloo 2";font-size:1.05rem;line-height:1.15}
+    .value small{color:var(--muted)}
+
+    /* Book */
+    .book-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:40px;padding:44px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+    .book-wrap::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(245,206,99,.22);right:-90px;top:-100px}
+    .book-cover{min-height:420px;background:linear-gradient(145deg,#fff6df,#ffddc9);border-radius:30px;display:grid;place-items:center;padding:30px;position:relative;overflow:hidden}
+    .book-cover img{width:min(340px,100%);max-height:410px;object-fit:contain;filter:drop-shadow(0 20px 18px rgba(64,43,30,.18));z-index:1}
+    .book-copy{position:relative;z-index:2}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}
+    .chip{padding:7px 11px;border-radius:999px;background:#fff6ea;border:1px solid #f3dfc7;font-size:.82rem;font-weight:800;color:#8d5f2f}
+    .price{font-family:"Baloo 2";font-size:2rem;font-weight:800;margin:18px 0 22px}
+
+    /* Videos YouTube */
+    .video-section{background:linear-gradient(180deg,rgba(120,185,215,.1),rgba(129,203,184,.08))}
+    .video-head{max-width:760px;margin-bottom:30px}
+    .video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+    .video-card{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 16px 38px rgba(36,31,43,.08)}
+    .video-frame{position:relative;aspect-ratio:16/9;background:#282530;overflow:hidden}
+    .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .video-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;color:#fff;background:linear-gradient(135deg,#282530,#423b49)}
+    .video-placeholder span{display:grid;place-items:center;width:72px;height:52px;border-radius:16px;background:#ff0033;font-size:1.7rem;margin:0 auto 14px}
+    .video-placeholder strong{display:block;font-family:"Baloo 2";font-size:1.35rem}
+    .video-placeholder small{display:block;color:#d6d0db;margin-top:5px}
+    .video-body{padding:20px 22px 22px}
+    .video-body h3{font-family:"Baloo 2";font-size:1.3rem;margin:0 0 5px}
+    .video-body p{color:var(--muted);font-size:.92rem;margin:0}
+    .youtube-cta{margin-top:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+    /* Shop */
+    .shop-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:32px}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .product-card{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;transition:.22s ease}
+    .product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .product-image{aspect-ratio:1.1;background:#f8f0e7;display:grid;place-items:center;padding:26px;position:relative;overflow:hidden}
+    .product-image img{width:100%;height:100%;object-fit:contain}
+    .placeholder-art{width:100%;height:100%;min-height:230px;border-radius:22px;display:grid;place-items:center;text-align:center;padding:24px;font-family:"Baloo 2";font-size:1.55rem;font-weight:800;color:#72533d;background:linear-gradient(135deg,#ffe8c4,#ffd2cb)}
+    .product-body{padding:22px}
+    .product-body h3{font-family:"Baloo 2";font-size:1.35rem;line-height:1.15;margin:0 0 6px}
+    .product-body p{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+    .product-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .product-price{font-weight:900;font-size:1.15rem}
+    .coming{background:#eef6ff;color:#55758a;padding:6px 10px;border-radius:999px;font-size:.75rem;font-weight:800}
+
+    /* Story */
+    .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    .story-card{background:#fff;border:1px solid var(--line);border-radius:34px;padding:34px;position:relative;overflow:hidden}
+    .story-card::before{content:"“";position:absolute;right:20px;top:-18px;font-family:Georgia,serif;font-size:10rem;color:rgba(243,154,71,.12);line-height:1}
+    .story-card p{font-size:1.08rem;color:var(--muted)}
+    .portrait-placeholder{min-height:410px;border-radius:34px;background:linear-gradient(145deg,#fbe5d6,#e5f4ee);display:flex;align-items:end;padding:28px;position:relative;overflow:hidden}
+    .portrait-placeholder::after{content:"Photo de Valérie à ajouter";position:absolute;inset:0;display:grid;place-items:center;color:#755f55;font-family:"Baloo 2";font-weight:800;font-size:1.2rem}
+
+    /* Blog */
+    .articles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .article{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;min-height:250px}
+    .article time{font-size:.78rem;font-weight:800;color:var(--orange-dark)}
+    .article h3{font-family:"Baloo 2";font-size:1.3rem;line-height:1.15;margin:10px 0}
+    .article p{font-size:.92rem;color:var(--muted);margin:0 0 18px}
+    .article a{margin-top:auto;font-weight:900;color:var(--orange-dark)}
+
+    /* Contact */
+    .contact-box{background:linear-gradient(135deg,#fff3de,#eef8f5);border:1px solid var(--line);border-radius:40px;padding:46px;display:grid;grid-template-columns:.85fr 1.15fr;gap:44px}
+    .contact-form{display:grid;gap:14px}
+    .field{display:grid;gap:7px}
+    .field label{font-weight:800;font-size:.88rem}
+    .field input,.field textarea{width:100%;border:1px solid #dfd4c7;background:#fff;border-radius:16px;padding:13px 15px;outline:none;transition:.2s ease}
+    .field input:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(243,154,71,.12)}
+    .field textarea{min-height:130px;resize:vertical}
+
+    footer{padding:34px 0 42px;border-top:1px solid var(--line)}
+    .footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:.88rem}
+    .footer-links{display:flex;gap:16px;flex-wrap:wrap}
+
+    @media (max-width: 900px){
+      .section{padding:68px 0}
+      .hero-grid,.book-wrap,.story-grid,.contact-box{grid-template-columns:1fr}
+      .hero{padding-top:42px}
+      .hero-art{min-height:470px;order:-1}
+      .hero-grid{gap:24px}
+      .value-grid{grid-template-columns:1fr 1fr}
+      .products,.articles{grid-template-columns:1fr 1fr}
+      .book-wrap{padding:28px}
+      .book-cover{min-height:350px}
+      .contact-box{padding:30px}
+      .nav-links{position:absolute;left:20px;right:20px;top:88px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;display:none;flex-direction:column;align-items:stretch;box-shadow:var(--shadow)}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:8px 4px}
+      .menu-toggle{display:block}
+      .nav .btn-small{width:100%}
+    }
+
+    @media (max-width: 620px){
+      .container{width:min(100% - 28px,var(--max))}
+      .nav{height:72px}
+      .brand-mark{width:42px;height:42px;border-radius:14px}
+      .brand-copy strong{font-size:1.1rem}
+      .hero h1{font-size:3.5rem}
+      .hero-art{min-height:390px}
+      .dog-frame{width:92%;padding:15px;border-radius:32px}
+      .sticker{font-size:.78rem;padding:8px 11px}
+      .value-grid,.products,.articles,.video-grid{grid-template-columns:1fr}
+      .book-wrap{border-radius:30px;padding:18px}
+      .book-cover{min-height:300px}
+      .shop-head{align-items:flex-start;flex-direction:column}
+      .contact-box{padding:22px;border-radius:28px}
+      .footer-row{align-items:flex-start;flex-direction:column}
+      .section{padding:56px 0}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+        <div class="brand-mark">JP</div>
+        <div class="brand-copy">
+          <strong>JOLIVAL & Patapouf</strong>
+          <span>Des histoires pour grandir en douceur</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="#univers">Univers</a>
+        <a href="#livre">Le livre</a>
+        <a href="#videos">Vidéos</a>
+        <a href="#actualites">Actualités</a>
+        <a href="#contact">Contact</a>
+        <a href="#boutique" class="btn btn-primary btn-small">Boutique</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Univers jeunesse • livres • vidéos</div>
+          <h1>Les aventures de <span>Patapouf</span></h1>
+          <p>Un petit chien curieux et malicieux, des histoires tendres et colorées, et un univers imaginé par JOLIVAL pour accompagner les enfants dans leurs premières découvertes.</p>
+          <div class="hero-actions">
+            <a href="#livre" class="btn btn-primary">Découvrir le livre →</a>
+            <a href="#videos" class="btn btn-secondary">▶ Voir les vidéos</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Illustration de Patapouf">
+          <div class="blob"></div>
+          <span class="paw p1">🐾</span><span class="paw p2">🐾</span>
+          <div class="dog-card">
+            <div class="dog-frame">
+              <img src="https://www.jolival-et-patapouf.fr/medias/images/patapouf-assis-2.png?brightness=1&contrast=1&fx=r_300_450&gravity=0.43x0.69&v=1" alt="Patapouf, le petit chien de l'univers JOLIVAL" />
+              <div class="sticker one">100% malicieux ✨</div>
+              <div class="sticker two">Prêt pour l'aventure 🐶</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="livre">
+      <div class="container">
+        <div class="book-wrap">
+          <div class="book-cover">
+            <img src="https://www.jolival-et-patapouf.fr/medias/images/1.png?fx=c_400_400" alt="Les Fables de La Fontaine racontées par Patapouf" onerror="this.style.display='none';this.parentElement.innerHTML += '<div class=&quot;placeholder-art&quot;>Les Fables de La Fontaine<br>racontées par Patapouf</div>'">
+          </div>
+          <div class="book-copy">
+            <div class="section-kicker">À la une</div>
+            <h2 class="section-title">Les Fables de La Fontaine racontées par Patapouf</h2>
+            <p class="lead">Patapouf accompagne les enfants dans la découverte de trois grands classiques : <strong>Le Corbeau et le Renard</strong>, <strong>La Cigale et la Fourmi</strong> et <strong>Le Lièvre et la Tortue</strong>.</p>
+            <div class="chips"><span class="chip">Livre illustré</span><span class="chip">Jeunesse</span><span class="chip">Texte original</span><span class="chip">Dédicace possible</span></div>
+            <p>Des illustrations douces, une lecture accessible et un petit compagnon à quatre pattes pour rendre ces fables vivantes et faciles à partager en famille.</p>
+            <div class="price">10,00 €</div>
+            <div class="hero-actions">
+              <button class="btn btn-primary sumup-link">Commander sur la boutique →</button>
+              <a class="btn btn-secondary" href="#videos">Voir les vidéos</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section video-section" id="videos">
+      <div class="container">
+        <div class="video-head">
+          <div class="section-kicker">Les vidéos de Patapouf</div>
+          <h2 class="section-title">Retrouvez l’univers JOLIVAL en vidéo.</h2>
+          <p class="lead">Lectures, présentations, coulisses ou petites aventures : les vidéos YouTube peuvent être regardées directement ici, sans quitter le site.</p>
+        </div>
+
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-frame" data-youtube-id="">
+              <div class="video-placeholder"><div><span>▶</span><strong>Vidéo YouTube à intégrer</strong><small>Ajoute simplement l’identifiant de la vidéo dans le code.</small></div></div>
+            </div>
+            <div class="video-body">
+              <h3>À découvrir avec Patapouf</h3>
+              <p>Première vidéo mise en avant sur le site.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame" data-youtube-id="">
+              <div class="video-placeholder"><div><span>▶</span><strong>Deuxième vidéo</strong><small>La grille s’adapte automatiquement sur mobile.</small></div></div>
+            </div>
+            <div class="video-body">
+              <h3>Les aventures continuent</h3>
+              <p>Un second emplacement prêt pour une autre vidéo YouTube.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="youtube-cta">
+          <a class="btn btn-primary" id="youtubeChannelLink" href="#" target="_blank" rel="noopener">Voir la chaîne YouTube →</a>
+          <span class="lead" style="font-size:.9rem;margin:0">Le lien de la chaîne sera ajouté dès que tu me le donnes.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="boutique">
+      <div class="container">
+        <div class="shop-head">
+          <div>
+            <div class="section-kicker">Boutique</div>
+            <h2 class="section-title">Le petit monde de Patapouf</h2>
+            <p class="lead">Les produits sont présentés ici, puis la commande est envoyée vers la boutique SumUp.</p>
+          </div>
+          <button class="btn btn-primary sumup-link">Voir toute la boutique →</button>
+        </div>
+
+        <div class="products">
+          <article class="product-card">
+            <div class="product-image">
+              <img src="https://www.jolival-et-patapouf.fr/medias/images/1.png?fx=c_400_400" alt="Livre Les Fables de La Fontaine racontées par Patapouf" onerror="this.style.display='none';this.parentElement.innerHTML += '<div class=&quot;placeholder-art&quot;>Livre Patapouf</div>'">
+            </div>
+            <div class="product-body">
+              <h3>Les Fables de La Fontaine</h3>
+              <p>Le premier livre illustré de Patapouf, à lire et partager en famille.</p>
+              <div class="product-foot"><span class="product-price">10,00 €</span><button class="btn btn-secondary btn-small sumup-link">Acheter</button></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image"><div class="placeholder-art">☕<br>Mug Patapouf & ses amis</div></div>
+            <div class="product-body">
+              <h3>Mug 1 an de Patapouf</h3>
+              <p>Un mug tendre et coloré avec Patapouf et ses compagnons.</p>
+              <div class="product-foot"><span class="product-price">12,00 €</span><button class="btn btn-secondary btn-small sumup-link">Acheter</button></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image"><div class="placeholder-art">✏️<br>Papeterie Patapouf</div></div>
+            <div class="product-body">
+              <h3>Papeterie</h3>
+              <p>Une section prête pour les prochains produits et nouveautés.</p>
+              <div class="product-foot"><span class="coming">Bientôt</span><button class="btn btn-secondary btn-small sumup-link">Boutique</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container story-grid">
+        <div class="portrait-placeholder" aria-label="Emplacement prévu pour une photo de Valérie"></div>
+        <div class="story-card">
+          <div class="section-kicker">Derrière JOLIVAL</div>
+          <h2 class="section-title">Valérie Jolivet</h2>
+          <p>Je publie sous le nom de plume <strong>JOLIVAL</strong>. Après des années à accompagner des créateurs, enseigner et imaginer des événements, je me suis naturellement tournée vers l'écriture.</p>
+          <p>Aujourd'hui, je crée des univers doux et joyeux pour les enfants, où l'on apprend en rêvant. Patapouf, mon petit chien malicieux, est devenu le compagnon de ces histoires pleines de tendresse et de fantaisie.</p>
+          <a href="#contact" class="btn btn-secondary">Me contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="actualites">
+      <div class="container">
+        <div class="section-kicker">Le journal de Patapouf</div>
+        <h2 class="section-title">Dernières nouvelles</h2>
+        <div class="articles">
+          <article class="article"><time>13 mai 2026</time><h3>Patapouf a soufflé sa 1ère bougie</h3><p>Un anniversaire entouré de ses meilleurs amis, avec de la complicité, de la gourmandise… et quelques bêtises.</p><a href="https://www.jolival-et-patapouf.fr/blog/" target="_blank" rel="noopener">Lire l'article →</a></article>
+          <article class="article"><time>21 avril 2026</time><h3>Et maintenant ?</h3><p>Après l'euphorie du lancement du premier livre, une nouvelle phase commence pour le projet JOLIVAL & Patapouf.</p><a href="https://www.jolival-et-patapouf.fr/blog/" target="_blank" rel="noopener">Lire l'article →</a></article>
+          <article class="article"><time>8 avril 2026</time><h3>Un mois dans ma vie d'auteure</h3><p>Écrire, publier, corriger, apprendre et avancer : les coulisses d'un premier mois en auto-édition.</p><a href="https://www.jolival-et-patapouf.fr/blog/" target="_blank" rel="noopener">Lire l'article →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-box">
+        <div>
+          <div class="section-kicker">Contact</div>
+          <h2 class="section-title">Un petit mot pour JOLIVAL ?</h2>
+          <p class="lead">Question, dédicace, partenariat, école, médiathèque ou événement : le formulaire est prêt à être relié à l'adresse e-mail définitive.</p>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="field"><label for="name">Votre nom</label><input id="name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="email">Votre e-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="message">Votre message</label><textarea id="message" name="message" required></textarea></div>
+          <button class="btn btn-primary" type="submit">Envoyer le message →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© <span id="year"></span> JOLIVAL & Patapouf — Tous droits réservés.</div>
+      <div class="footer-links"><a href="#">Mentions légales</a><a href="#">CGV</a><a href="#contact">Contact</a></div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================
+       À REMPLACER QUAND TU ME DONNERAS LES INFOS DÉFINITIVES
+       ========================================================== */
+    const SUMUP_SHOP_URL = "";      // Exemple : https://pay.sumup.com/... ou lien de boutique SumUp
+    const CONTACT_EMAIL = "";       // Exemple : contact@jolival-et-patapouf.fr
+    const YOUTUBE_CHANNEL_URL = ""; // Exemple : https://www.youtube.com/@nomdelachaine
+
+    /* Menu mobile */
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open);
+      menuToggle.textContent = open ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+
+    /* Boutique SumUp */
+    document.querySelectorAll('.sumup-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!SUMUP_SHOP_URL) {
+          alert('Le lien SumUp n\'est pas encore configuré. Donne-moi le lien et je l\'intègre directement.');
+          return;
+        }
+        window.open(SUMUP_SHOP_URL, '_blank', 'noopener');
+      });
+    });
+
+    /* Vidéos YouTube */
+    document.querySelectorAll('.video-frame').forEach(frame => {
+      const id = frame.dataset.youtubeId?.trim();
+      if (!id) return;
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="Vidéo YouTube JOLIVAL & Patapouf" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    });
+
+    const youtubeChannelLink = document.getElementById('youtubeChannelLink');
+    if (YOUTUBE_CHANNEL_URL) {
+      youtubeChannelLink.href = YOUTUBE_CHANNEL_URL;
+    } else {
+      youtubeChannelLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Le lien de la chaîne YouTube n’est pas encore configuré.');
+      });
+    }
+
+    /* Contact par e-mail simple, sans backend */
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!CONTACT_EMAIL) {
+        alert('L\'adresse e-mail de contact n\'est pas encore configurée.');
+        return;
+      }
+      const name = encodeURIComponent(document.getElementById('name').value);
+      const email = encodeURIComponent(document.getElementById('email').value);
+      const message = encodeURIComponent(document.getElementById('message').value);
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=Message depuis jolival-et-patapouf.fr — ${name}&body=E-mail : ${email}%0A%0A${message}`;
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

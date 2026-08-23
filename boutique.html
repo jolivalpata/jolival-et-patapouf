@@ -64,7 +64,28 @@
         "genre": ["Livre pour enfants", "Coloriage"],
         "author": { "@type": "Person", "name": "Valérie Jolivet", "alternateName": "Jolival" },
         "image": "https://jolival-et-patapouf.com/images/le-petit-monde-de-patapouf.jpg",
-        "description": "Un cahier de coloriages mignons pour retrouver Patapouf et ses amis."
+        "description": "Un cahier de coloriages mignons pour retrouver Patapouf et ses amis.",
+        "offers": {
+          "@type": "Offer",
+          "price": "6.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Product",
+        "position": 3,
+        "name": "Mug Patapouf et ses amis",
+        "category": "Univers Patapouf",
+        "brand": { "@type": "Person", "name": "Valérie Jolivet", "alternateName": "Jolival" },
+        "image": "https://jolival-et-patapouf.com/images/mug-patapouf-et-ses-amis.jpg",
+        "description": "Le mug souvenir du 1er anniversaire de Patapouf, entouré de ses amis.",
+        "offers": {
+          "@type": "Offer",
+          "price": "12.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        }
       }
     ]
   }
@@ -244,6 +265,8 @@
     }
     .product-body{padding:24px}
     .product-type{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--orange-dark);font-weight:900}
+    .product-price{font-family:"Baloo 2";font-weight:800;font-size:1.15rem;color:var(--ink);margin-right:auto}
+    .shipping-note{font-size:.82rem;color:var(--muted);margin-top:10px}
     .product-body h3{font-size:1.35rem;line-height:1.18;margin:7px 0 10px}
     .product-body p{margin:0;color:var(--muted);font-size:.92rem;min-height:48px}
     .product-divider{height:1px;background:var(--line);margin:20px 0 16px}
@@ -329,6 +352,7 @@
             <div class="kicker">Boutique officielle</div>
             <h1>Bienvenue dans <span>le petit monde</span> de Patapouf.</h1>
             <p>Des livres pour découvrir ses histoires, des objets à garder près de soi et bientôt une collection de papeterie pensée dans le même univers.</p>
+            <p class="shipping-note">Prix indiqués hors frais de port — les frais de livraison sont calculés et ajoutés lors du paiement.</p>
           </div>
 
           <div class="hero-art" aria-hidden="true">
@@ -369,6 +393,7 @@
                 <p>Les célèbres fables revisitées à travers l’univers tendre et malicieux de Patapouf.</p>
                 <div class="product-divider"></div>
                 <div class="product-foot">
+<span class="product-price">10,00 €</span>
 <button class="btn btn-secondary btn-small sumup-product" data-product="fables" disabled>Acheter</button>
                 </div>
               </div>
@@ -385,6 +410,7 @@
                 <p>Un cahier de coloriages mignons pour retrouver Patapouf et ses amis, à colorier en famille.</p>
                 <div class="product-divider"></div>
                 <div class="product-foot">
+<span class="product-price">6,00 €</span>
 <button class="btn btn-secondary btn-small sumup-product" data-product="petit-monde" disabled>Acheter</button>
                 </div>
               </div>
@@ -415,6 +441,7 @@
                 <p>Le mug souvenir du 1er anniversaire de Patapouf, entouré de ses amis, à retrouver dans la boutique.</p>
                 <div class="product-divider"></div>
                 <div class="product-foot">
+<span class="product-price">12,00 €</span>
 <button class="btn btn-secondary btn-small sumup-product" data-product="mug" disabled>Acheter</button>
                 </div>
               </div>
@@ -439,7 +466,7 @@
   <script>
     const SUMUP_PRODUCTS = {
       "fables": "https://pay.sumup.com/b2c/XV5R7EUY0P",
-      "petit-monde": "https://pay.sumup.com/b2c/X94P7XNUKU",
+      "petit-monde": "https://pay.sumup.com/b2c/XARZA16PK5",
       "mug": "https://pay.sumup.com/b2c/XC6ET9QKN4"
     };
 

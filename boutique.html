@@ -268,6 +268,9 @@
 
     footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:.86rem}
     .footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .footer-links{display:flex;gap:18px;font-size:.9rem}
+    .footer-links a{text-decoration:none;color:inherit}
+    .footer-links a:hover{color:var(--orange-dark,#d97622)}
 
     @media (max-width:900px){
       .hero-panel{grid-template-columns:1fr;padding:38px}
@@ -428,8 +431,8 @@
 
   <footer>
     <div class="container footer-row">
-      <span>© Jolival & Patapouf</span>
-      <span>Boutique • Livres • Univers Patapouf</span>
+      <span>© <span id="year"></span> Jolival & Patapouf</span>
+      <div class="footer-links"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="index.html#contact">Contact</a></div>
     </div>
   </footer>
 
@@ -464,6 +467,8 @@
       toggle.setAttribute('aria-expanded', String(open));
       toggle.textContent = open ? 'Fermer' : 'Menu';
     });
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
   </script>
 </body>
 </html>

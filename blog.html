@@ -271,7 +271,8 @@
     .filter-btn{border:1px solid var(--line);background:rgba(255,255,255,.82);border-radius:999px;padding:9px 14px;font-weight:800;color:var(--ink);cursor:pointer}
     .filter-btn.active,.filter-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
     .featured-article{display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:30px;margin-bottom:30px;box-shadow:0 14px 40px rgba(70,50,35,.07)}
-    .featured-media{min-height:360px;background:linear-gradient(135deg,rgba(243,154,71,.22),rgba(129,203,184,.18)),#f7efe7;display:grid;place-items:center;color:var(--ink);font-weight:900;font-size:1.3rem;text-align:center;padding:30px}
+    .featured-media{min-height:360px;background:linear-gradient(135deg,rgba(243,154,71,.22),rgba(129,203,184,.18)),#f7efe7;display:grid;place-items:center;color:var(--ink);font-weight:900;font-size:1.3rem;text-align:center;padding:30px;position:relative;overflow:hidden}
+    .featured-media img,.blog-card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
     .featured-content{padding:34px;display:flex;flex-direction:column;justify-content:center}
     .article-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;color:var(--muted);font-size:.82rem;font-weight:700}
     .article-tag{color:#d97622;font-weight:900}
@@ -280,14 +281,40 @@
     .blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
     .blog-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 30px rgba(70,50,35,.055);transition:.22s ease}
     .blog-card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(70,50,35,.09)}
-    .blog-card-media{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;padding:24px;font-weight:900;background:linear-gradient(135deg,#fff0dd,#eaf7f2)}
+    .blog-card-media{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;padding:24px;font-weight:900;background:linear-gradient(135deg,#fff0dd,#eaf7f2);position:relative;overflow:hidden}
     .blog-card:nth-child(2) .blog-card-media{background:linear-gradient(135deg,#eef4ff,#f3ecfb)}
     .blog-card:nth-child(3) .blog-card-media{background:linear-gradient(135deg,#fff6d7,#ffe9ed)}
     .blog-card-body{padding:22px}
     .blog-card h3{margin:8px 0 10px;font-size:1.28rem;line-height:1.2}
     .blog-card p{margin:0 0 18px;color:var(--muted);font-size:.92rem}
-    .read-more{display:inline-flex;align-items:center;min-height:42px;padding:10px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:900;font-size:.88rem}
+    .read-more{display:inline-flex;align-items:center;min-height:42px;padding:10px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:900;font-size:.88rem;border:0;cursor:pointer;font-family:inherit}
     .blog-empty{display:none;margin-top:24px;padding:30px;text-align:center;border:1px dashed var(--line);border-radius:24px;color:var(--muted);background:rgba(255,255,255,.55)}
+
+    /* Contenu complet, replié par défaut, déplié sur place (ordinateur) */
+    .article-full{display:none;margin-top:6px;padding-top:16px;border-top:1px solid var(--line);color:#463f49;line-height:1.7}
+    .article-full p{margin:0 0 14px}
+    .article-full p:last-child{margin-bottom:0}
+    .article-item.expanded .article-full{display:block}
+    .article-item.expanded .read-more{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+    /* Fenêtre pop-up (mobile) */
+    .article-modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center}
+    .article-modal.open{display:flex}
+    .article-modal-backdrop{position:absolute;inset:0;background:rgba(40,28,20,.55)}
+    .article-modal-panel{
+      position:relative;background:#fff;width:100%;max-width:640px;max-height:88vh;overflow-y:auto;
+      border-radius:28px 28px 0 0;padding:28px 24px 34px;box-shadow:0 -18px 50px rgba(70,50,35,.25);
+      animation:modalUp .25s ease;
+    }
+    @keyframes modalUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .article-modal-close{
+      position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;
+      background:var(--bg,#fff8ef);border:1px solid var(--line);font-size:1.1rem;cursor:pointer;
+    }
+    .article-modal-panel .article-meta{margin-bottom:10px}
+    .article-modal-panel h3{font-family:"Baloo 2";font-size:1.4rem;margin:0 0 14px;padding-right:30px}
+    .article-modal-panel .article-full{display:block;border-top:0;padding-top:0;margin-top:0}
+
     @media(max-width:900px){.featured-article{grid-template-columns:1fr}.blog-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:620px){.blog-page{padding-top:34px}.blog-hero{padding:28px;border-radius:26px}.blog-toolbar{align-items:flex-start;flex-direction:column}.blog-grid{grid-template-columns:1fr}.featured-content{padding:24px}}
   </style>
@@ -326,48 +353,75 @@
           <h2>Derniers articles</h2>
         </div>
 
-        <article class="featured-article blog-item" data-category="actualites">
-          <div class="featured-media">Image de l’article à la une</div>
+        <article class="featured-article blog-item article-item" data-category="actualites">
+          <div class="featured-media"><img src="images/valerie-et-patapouf.jpg" alt="Valérie Jolivet (Jolival) avec Patapouf"></div>
           <div class="featured-content">
             <div class="article-meta"><span class="article-tag">Actualités</span><span>22 août 2026</span></div>
             <h3>Bienvenue sur le nouveau blog de Jolival & Patapouf</h3>
             <p>Cette rubrique permettra de publier régulièrement les nouveautés, les projets, les sorties et les coulisses de l’univers de Patapouf.</p>
-            <div><a class="read-more" href="#">Lire l’article</a></div>
+            <div class="article-full">
+              <p>Cette rubrique permettra de publier régulièrement les nouveautés, les projets, les sorties et les coulisses de l’univers de Patapouf.</p>
+              <p><em>[Texte complet de l'article à ajouter ici.]</em></p>
+            </div>
+            <div><button class="read-more" type="button">Lire l’article</button></div>
           </div>
         </article>
 
         <div class="blog-grid">
-          <article class="blog-card blog-item" data-category="actualites">
-            <div class="blog-card-media">Photo de l'anniversaire</div>
+          <article class="blog-card blog-item article-item" data-category="actualites">
+            <div class="blog-card-media"><img src="images/blog-anniversaire-mug.jpg" alt="Mug Patapouf et ses amis, souvenir du 1er anniversaire"></div>
             <div class="blog-card-body">
               <div class="article-meta"><span class="article-tag">Actualités</span><span>13 mai 2026</span></div>
               <h3>Patapouf a soufflé sa 1ère bougie</h3>
               <p>Un anniversaire entouré de ses meilleurs amis, avec de la complicité, de la gourmandise… et quelques bêtises.</p>
-              <a class="read-more" href="#">Lire l’article</a>
+              <div class="article-full">
+                <p>Un anniversaire entouré de ses meilleurs amis, avec de la complicité, de la gourmandise… et quelques bêtises.</p>
+                <p><em>[Texte complet de l'article à ajouter ici.]</em></p>
+              </div>
+              <button class="read-more" type="button">Lire l’article</button>
             </div>
           </article>
-          <article class="blog-card blog-item" data-category="coulisses">
-            <div class="blog-card-media">Photo du bureau</div>
+          <article class="blog-card blog-item article-item" data-category="coulisses">
+            <div class="blog-card-media"><img src="images/blog-et-maintenant.jpg" alt="Chien perplexe entouré de points d'interrogation"></div>
             <div class="blog-card-body">
               <div class="article-meta"><span class="article-tag">Coulisses</span><span>21 avril 2026</span></div>
               <h3>Et maintenant ?</h3>
               <p>Après l'euphorie du lancement du premier livre, une nouvelle phase commence pour le projet JOLIVAL & Patapouf.</p>
-              <a class="read-more" href="#">Lire l’article</a>
+              <div class="article-full">
+                <p>Après l'euphorie du lancement du premier livre, une nouvelle phase commence pour le projet JOLIVAL & Patapouf.</p>
+                <p><em>[Texte complet de l'article à ajouter ici.]</em></p>
+              </div>
+              <button class="read-more" type="button">Lire l’article</button>
             </div>
           </article>
-          <article class="blog-card blog-item" data-category="coulisses">
-            <div class="blog-card-media">Photo de l'auteure</div>
+          <article class="blog-card blog-item article-item" data-category="coulisses">
+            <div class="blog-card-media"><img src="images/blog-festival-livre.jpg" alt="Valérie Jolivet en dédicace au Festival pour LIRE"></div>
             <div class="blog-card-body">
               <div class="article-meta"><span class="article-tag">Coulisses</span><span>8 avril 2026</span></div>
               <h3>Un mois dans ma vie d'auteure</h3>
               <p>Écrire, publier, corriger, apprendre et avancer : les coulisses d'un premier mois en auto-édition.</p>
-              <a class="read-more" href="#">Lire l’article</a>
+              <div class="article-full">
+                <p>Écrire, publier, corriger, apprendre et avancer : les coulisses d'un premier mois en auto-édition.</p>
+                <p><em>[Texte complet de l'article à ajouter ici.]</em></p>
+              </div>
+              <button class="read-more" type="button">Lire l’article</button>
             </div>
           </article>
         </div>
       </section>
     </div>
   </main>
+
+  <!-- Fenêtre pop-up pour lire un article en plein écran (mobile) -->
+  <div class="article-modal" id="articleModal" aria-hidden="true">
+    <div class="article-modal-backdrop" data-close-modal></div>
+    <div class="article-modal-panel" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
+      <button class="article-modal-close" type="button" data-close-modal aria-label="Fermer">✕</button>
+      <div class="article-meta" id="articleModalMeta"></div>
+      <h3 id="articleModalTitle"></h3>
+      <div class="article-full" id="articleModalBody"></div>
+    </div>
+  </div>
 
   <footer>
     <div class="container footer-row">
@@ -393,6 +447,43 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    /* Lire un article : dépliage sur place (ordinateur) ou pop-up plein écran (mobile) */
+    const MOBILE_BREAKPOINT = 760;
+    const isMobile = () => window.innerWidth <= MOBILE_BREAKPOINT;
+
+    const modal = document.getElementById('articleModal');
+    const modalMeta = document.getElementById('articleModalMeta');
+    const modalTitle = document.getElementById('articleModalTitle');
+    const modalBody = document.getElementById('articleModalBody');
+
+    function openModal(article){
+      modalMeta.innerHTML = article.querySelector('.article-meta').innerHTML;
+      modalTitle.textContent = article.querySelector('h3').textContent;
+      modalBody.innerHTML = article.querySelector('.article-full').innerHTML;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    modal.querySelectorAll('[data-close-modal]').forEach(el => el.addEventListener('click', closeModal));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    document.querySelectorAll('.article-item .read-more').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const article = btn.closest('.article-item');
+        if (isMobile()) {
+          openModal(article);
+        } else {
+          const expanded = article.classList.toggle('expanded');
+          btn.textContent = expanded ? 'Réduire l’article' : 'Lire l’article';
+          if (expanded) article.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    });
   </script>
 </body>
 </html>

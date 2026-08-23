@@ -302,17 +302,26 @@
     .article-modal.open{display:flex}
     .article-modal-backdrop{position:absolute;inset:0;background:rgba(40,28,20,.55)}
     .article-modal-panel{
-      position:relative;background:#fff;width:100%;max-width:640px;max-height:88vh;overflow-y:auto;
-      border-radius:28px 28px 0 0;padding:28px 24px 34px;box-shadow:0 -18px 50px rgba(70,50,35,.25);
+      position:relative;background:#fff;width:100%;max-width:640px;max-height:88vh;
+      border-radius:28px 28px 0 0;box-shadow:0 -18px 50px rgba(70,50,35,.25);
       animation:modalUp .25s ease;
+      display:flex;flex-direction:column;overflow:hidden;
     }
     @keyframes modalUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .article-modal-head{
+      flex:0 0 auto;display:flex;justify-content:flex-end;align-items:center;
+      padding:14px 14px 0;
+    }
     .article-modal-close{
-      position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;
+      width:38px;height:38px;border-radius:50%;flex:none;
       background:var(--bg,#fff8ef);border:1px solid var(--line);font-size:1.1rem;cursor:pointer;
     }
+    .article-modal-scroll{
+      flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+      padding:8px 24px 34px;
+    }
     .article-modal-panel .article-meta{margin-bottom:10px}
-    .article-modal-panel h3{font-family:"Baloo 2";font-size:1.4rem;margin:0 0 14px;padding-right:30px}
+    .article-modal-panel h3{font-family:"Baloo 2";font-size:1.4rem;margin:0 0 14px}
     .article-modal-panel .article-full{display:block;border-top:0;padding-top:0;margin-top:0}
 
     @media(max-width:900px){.featured-article{grid-template-columns:1fr}.blog-grid{grid-template-columns:1fr 1fr}}
@@ -375,8 +384,10 @@
               <h3>Patapouf a soufflé sa 1ère bougie</h3>
               <p>Un anniversaire entouré de ses meilleurs amis, avec de la complicité, de la gourmandise… et quelques bêtises.</p>
               <div class="article-full">
-                <p>Un anniversaire entouré de ses meilleurs amis, avec de la complicité, de la gourmandise… et quelques bêtises.</p>
-                <p><em>[Texte complet de l'article à ajouter ici.]</em></p>
+                <p>Le 9 mai 2026, Patapouf a soufflé sa première bougie. Pour cette occasion, il a pu déguster son gâteau préféré « à la saucisse », entouré de ses meilleurs amis : Noé, le fidèle malinois, ainsi que Tilia et Vénus, ses deux adorables copines furets. Un joli moment rempli de complicité, de gourmandise… et aussi de quelques bêtises.</p>
+                <p>Le temps passe tellement vite, et voilà déjà notre petit Patapouf qui souffle sa première bougie. Au programme de cette journée si spéciale : bonne humeur, complicité, gourmandise et beaucoup d'amour.</p>
+                <p>Cette première année avec Patapouf a été remplie d'aventures, d'inspiration, de tendres moments et de magnifiques souvenirs. Alors forcément, cette date méritait d'être célébrée comme il se doit.</p>
+                <p>Et pour immortaliser cette belle journée, une tasse souvenir a été spécialement réalisée avec l'aide de Créa Anne — une création unique qui représente parfaitement l'univers doux et joyeux de Patapouf et de ses amis. Un immense merci à Créa Anne pour sa participation à ce joli souvenir, qui accompagnera longtemps cette première bougie.</p>
               </div>
               <button class="read-more" type="button">Lire l’article</button>
             </div>
@@ -388,8 +399,13 @@
               <h3>Et maintenant ?</h3>
               <p>Après l'euphorie du lancement du premier livre, une nouvelle phase commence pour le projet JOLIVAL & Patapouf.</p>
               <div class="article-full">
-                <p>Après l'euphorie du lancement du premier livre, une nouvelle phase commence pour le projet JOLIVAL & Patapouf.</p>
-                <p><em>[Texte complet de l'article à ajouter ici.]</em></p>
+                <p>Il y a eu l'euphorie. Le projet qui prend forme. Le livre qui se crée, page après page. Le moment où il devient réel. Puis les premières ventes, et cette sensation incroyable de se dire : ça y est, il existe.</p>
+                <p>Et puis… le calme. Pas un vide, mais une phase différente — celle qu'on appelle « de croisière ». Et, pour être honnête, c'est un peu déroutant. On passe d'un tourbillon d'émotions, de travail, d'adrénaline, à quelque chose de plus posé, de plus lent. Le livre est là. Il vit sa vie.</p>
+                <p>Aujourd'hui, c'est environ un livre vendu tous les deux jours sur Amazon, sans action particulière. Une sensation assez étrange : à la fois gratifiante, parce que cela veut dire que le livre continue de trouver ses lecteurs, et un peu frustrante aussi, parce qu'on a envie de faire plus, d'aller plus loin.</p>
+                <p>Alors une nouvelle étape commence : celle de la communication. Être présente sur les réseaux, parler de son livre, montrer les coulisses, créer du lien… Ce n'est plus seulement écrire, c'est aussi se rendre visible, et chercher de nouvelles opportunités : des salons, des rencontres, des lieux où présenter son travail, échanger, vendre en direct.</p>
+                <p>Et puis il y a une autre réalité, moins facile à apprivoiser : les premières critiques, les regards, parfois même un peu de jalousie. Ce n'est pas toujours simple à gérer, parce que derrière le livre, il y a du temps, de l'énergie, une part de soi. Apprendre à prendre du recul fait aussi partie du chemin.</p>
+                <p>Mais au milieu de tout ça, il y a quelque chose de précieux : les messages, les encouragements, et cette question qui revient de plus en plus souvent — « Et le prochain, c'est pour quand ? »</p>
+                <p>Alors oui, même en vitesse de croisière, l'aventure continue. Et quelque chose me dit que ce « maintenant » est déjà en train de préparer la suite.</p>
               </div>
               <button class="read-more" type="button">Lire l’article</button>
             </div>
@@ -401,8 +417,15 @@
               <h3>Un mois dans ma vie d'auteure</h3>
               <p>Écrire, publier, corriger, apprendre et avancer : les coulisses d'un premier mois en auto-édition.</p>
               <div class="article-full">
-                <p>Écrire, publier, corriger, apprendre et avancer : les coulisses d'un premier mois en auto-édition.</p>
-                <p><em>[Texte complet de l'article à ajouter ici.]</em></p>
+                <p>Tout a commencé le 10 mars 2026. Ce jour-là, mon tout premier livre était officiellement disponible sur Amazon, à la fois en format Kindle et en version broché. Un moment fort, un peu irréel aussi. Voir son livre « en ligne », accessible à tous… c'est difficile à décrire quand on ne l'a pas vécu, avec ce sentiment d'être invincible et cette peur au ventre en se disant : et si mon livre ne plaisait pas ?</p>
+                <p>Une semaine après sa sortie, 32 livres avaient déjà trouvé leur chemin jusqu'à leurs lecteurs. Un chiffre qui peut sembler simple, mais qui, pour moi, représente énormément.</p>
+                <p>Puis les jours ont continué à s'enchaîner, avec leur lot de découvertes et d'émotions. J'ai reçu mes premiers commentaires — les premiers retours de lecteurs qui avaient pris le temps de lire mon livre. Et là, on comprend vraiment pourquoi on écrit.</p>
+                <p>En parallèle, j'ai aussi construit mon identité d'auteure, avec la création de ma signature : JOLIVAL. Une étape importante, comme poser une empreinte sur ce nouveau chemin.</p>
+                <p>Le 29 mars, j'ai vécu une autre première : ma participation à mon tout premier salon du livre. Rencontrer « en vrai » des lecteurs, échanger, présenter mon univers… Ce n'est plus seulement un projet, ce n'est plus seulement un livre. C'est une rencontre.</p>
+                <p>Dans la continuité, les choses se sont accélérées : création de mon site internet et de ce blog le 1er avril. Un espace à moi, pour partager, raconter, construire. Prises de contacts, échanges, nouvelles opportunités… Et une nouvelle étape m'attendait : ma première présentation en public, le 8 avril 2026.</p>
+                <p>Et puis il y a les chiffres : plus de 50 livres vendus en un mois. Au-delà du nombre, ce sont surtout 50 lecteurs, 50 personnes qui ont choisi d'entrer dans mon univers. Et ça, ça n'a pas de prix.</p>
+                <p>Alors oui, tout n'est pas visible. En parallèle de ces moments forts, il y a aussi eu ma première critique, et beaucoup de démarches administratives, de réglages, d'organisation… Un travail de fond indispensable, qui fera d'ailleurs l'objet d'un prochain article. Parce que devenir auteure, ce n'est pas seulement créer. C'est aussi construire, structurer, apprendre.</p>
+                <p>Ce premier mois a été intense, riche, parfois surprenant… et quelque chose me dit que ce n'est que le début. Merci à vous tous, car sans vous, rien ne serait possible.</p>
               </div>
               <button class="read-more" type="button">Lire l’article</button>
             </div>
@@ -416,10 +439,14 @@
   <div class="article-modal" id="articleModal" aria-hidden="true">
     <div class="article-modal-backdrop" data-close-modal></div>
     <div class="article-modal-panel" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
-      <button class="article-modal-close" type="button" data-close-modal aria-label="Fermer">✕</button>
-      <div class="article-meta" id="articleModalMeta"></div>
-      <h3 id="articleModalTitle"></h3>
-      <div class="article-full" id="articleModalBody"></div>
+      <div class="article-modal-head">
+        <button class="article-modal-close" type="button" data-close-modal aria-label="Fermer">✕</button>
+      </div>
+      <div class="article-modal-scroll">
+        <div class="article-meta" id="articleModalMeta"></div>
+        <h3 id="articleModalTitle"></h3>
+        <div class="article-full" id="articleModalBody"></div>
+      </div>
     </div>
   </div>
 
